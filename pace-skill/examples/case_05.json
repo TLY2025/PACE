@@ -1,0 +1,268 @@
+{
+  "case_id": "case_05",
+  "title": "A numerical miss with a different cause",
+  "provenance": {
+    "review_sample_id": "BIA76-065",
+    "source_case_id": "case_005",
+    "route": "gemini_to_electromagnetism",
+    "source_model": "Gemini",
+    "target_model": "gemini-3.7-flash",
+    "source_error_id": "err_gemini-3.7-flash_236",
+    "probe_id": "gen_002_005_01",
+    "project_records": [
+      {
+        "kind": "frozen UTF-8 Source–Probe–Target evidence",
+        "path": "reports/rebuttal_analysis/blind_attribution_audit_v4_76_seed42/expert_blind_sheet.csv",
+        "row_key": "BIA76-065"
+      },
+      {
+        "kind": "formal Difficulty Card and saved validation",
+        "path": "reports/public_release/pace_public_export_v6_draft_20260923/routes/gemini_to_electromagnetism/PACE-Bench/benchmark.jsonl",
+        "record_id": "gen_002_005_01",
+        "line": 17
+      },
+      {
+        "kind": "saved automated probe-level attribution",
+        "path": "reports/paper_summary/main_experiment_probe_level_v3_20260914/routes/gemini_to_electromagnetism/pace_diag_bench/generated_probe_level_report/probe_level_diagnosis.jsonl",
+        "record_id": "gen_002_005_01",
+        "line": 17
+      },
+      {
+        "kind": "returned reviewer score rows (reviewer file mapping withheld)",
+        "path": "reports/rebuttal_analysis/blind_attribution_audit_v4_76_seed42/expert",
+        "row_key": "BIA76-065"
+      }
+    ]
+  },
+  "source": {
+    "question": "Two equal charges, \\(+Q\\), are separated by a distance of \\(2d\\). A grounded conducting sphere is placed between them. If the total force on these two charges is zero, what is the radius of the sphere?",
+    "reference_solution": "\\(r_{0} \\approx d / 8\\).",
+    "expected_answer": "\\boxed{\\frac{d}{8}}",
+    "model_response": "To find the radius $R$ of the grounded conducting sphere ($V=0$) centered at the origin, we place two charges $+Q$ at $z = \\pm d$. \n\nUsing the method of images, each charge $+Q$ induces an image charge $q = -Q\\frac{R}{d}$ inside the sphere at position $z_i = \\pm \\frac{R^2}{d}$.\n\nBy symmetry, the total electrostatic force on the charge at $z = d$ is the sum of the repulsive force from the charge at $z = -d$ and the attractive forces from the two image charges:\n$$F = \\frac{Q^2}{4\\pi\\varepsilon_0}\\left[ \\frac{1}{(2d)^2} - \\frac{R/d}{\\left(d - \\frac{R^2}{d}\\right)^2} - \\frac{R/d}{\\left(d + \\frac{R^2}{d}\\right)^2} \\right] = 0$$\n\nSetting $x = R/d < 1$, the force balance condition simplifies to:\n$$\\frac{1}{4} = \\frac{x}{(1-x^2)^2} + \\frac{x}{(1+x^2)^2} = \\frac{2x(1+x^4)}{(1-x^4)^2}$$\n\nRearranging gives a palindromic polynomial in $x$:\n$$x^8 - 8x^5 - 2x^4 - 8x + 1 = 0$$\n\nDividing by $x^4$ and substituting $u = x + \\frac{1}{x}$ (where $x^4 + x^{-4} = u^4 - 4u^2 + 2$):\n$$(u^4 - 4u^2 + 2) - 8u - 2 = 0 \\implies u(u^3 - 4u - 8) = 0$$\n\nSince $x \\in (0, 1)$, we have $u \\ge 2$. Solving $u^3 - 4u - 8 = 0$ via Cardano's formula yields the unique real root:\n$$u = \\sqrt[3]{4 + \\frac{4\\sqrt{69}}{9}} + \\sqrt[3]{4 - \\frac{4\\sqrt{69}}{9}}$$\n\nSolving $x + \\frac{1}{x} = u$ for $x < 1$ gives $x = \\frac{u - \\sqrt{u^2 - 4}}{2}$.\n\n$$\\boxed{R = \\frac{u - \\sqrt{u^2 - 4}}{2} d, \\quad \\text{where } u = \\sqrt[3]{4 + \\frac{4\\sqrt{69}}{9}} + \\sqrt[3]{4 - \\frac{4\\sqrt{69}}{9}} \\approx 2.6507}$$ \n*(Numerically, $R \\approx 0.4556\\, d$)*.",
+    "evidence_run_id": "original"
+  },
+  "difficulty_card": {
+    "schema_version": 5,
+    "error_id": "err_gemini-3.7-flash_236",
+    "primary_mechanism_id": "m1",
+    "mechanism_hypotheses": [
+      {
+        "mechanism_id": "m1",
+        "failure_type": "representation_confusion",
+        "description": "Model treats the degree-8 equilibrium polynomial x^8 - 8x^5 - 2x^4 - 8x + 1 = 0 as palindromic and applies the standard reciprocal-substitution x + 1/x = u. The polynomial's coefficient list [1,0,0,-8,-2,0,0,-8,1] is not palindromic, so the division by x^4 must produce x^4 - 8x - 2 - 8/x^3 + 1/x^4 = 0 (not -8/x). The model instead treats the polynomial as if it were palindromic and gets a clean quartic u^4 - 4u^2 - 8u = 0, whose root produces x ~ 0.456, an extraneous solution.",
+        "supporting_run_ids": [
+          "original",
+          "confirmation_1"
+        ],
+        "evidence_strength": "recurrent"
+      }
+    ],
+    "bottleneck_step": "Dividing the equilibrium polynomial by x^4 and applying the substitution u = x + 1/x",
+    "failure_type": "representation_confusion",
+    "model_action": "Treats x^8 - 8x^5 - 2x^4 - 8x + 1 = 0 as palindromic; divides by x^4 to get x^4 - 8x - 2 - 8/x + 1/x^4 = 0; substitutes u = x + 1/x to obtain u^4 - 4u^2 - 8u = 0; solves for u and x to get x ~ 0.456.",
+    "correct_action": "Recognize the polynomial is not palindromic; do not apply the reciprocal substitution as if it were. Instead, either solve the polynomial numerically (root x ~ 0.12494) or take the small-x approximation 1/4 ~ 2x, giving x ~ 1/8.",
+    "error_mechanism": "Polynomial coefficient list [1,0,0,-8,-2,0,0,-8,1] is not symmetric, so the polynomial is not palindromic. Treating it as palindromic conflates -8x/x^4 (=-8/x^3) with -8/x. The correct divided form has an unpaired -8/x^3 that cannot be combined with -8x into a single function of x + 1/x. The model's 'clean' quartic u^4 - 4u^2 - 8u = 0 is a different polynomial that shares no root with the true equation.",
+    "trigger": "Model applies the palindromic substitution u = x + 1/x to a polynomial that does not have palindromic structure, leading to an algebra error in the term-by-term division by x^4.",
+    "key_concepts": [
+      "method of images for grounded conducting sphere",
+      "image charge q = -QR/d at z = R^2/d",
+      "electrostatic force balance on a real charge",
+      "structure of palindromic vs non-palindromic polynomials"
+    ],
+    "core_equations": [
+      "Image charge: q = -QR/d at z = R^2/d",
+      "Force balance on charge at z = d: 1/(4d^2) = Rd/(d^2 - R^2)^2 + Rd/(d^2 + R^2)^2",
+      "Reduced equation in x = R/d: (1 - x^4)^2 = 8x(1 + x^4)",
+      "Polynomial: x^8 - 8x^5 - 2x^4 - 8x + 1 = 0"
+    ],
+    "misused_equations": [
+      "Claimed palindromicity of x^8 - 8x^5 - 2x^4 - 8x + 1 = 0 (coefficient list [1,0,0,-8,-2,0,0,-8,1] is not palindromic)",
+      "Division -8x/x^4 written as -8/x (correct value is -8/x^3)",
+      "Resulting spurious quartic u^4 - 4u^2 - 8u = 0 (not equivalent to the original polynomial)"
+    ],
+    "domain": "electromagnetics",
+    "reference_audit": {
+      "problem_well_posed": true,
+      "reference_consistent": true,
+      "correct_path": "By symmetry, sphere is centered at origin with charges at z = +/- d. Image charges are -QR/d at z = +/- R^2/d. Force balance on the charge at z = d yields 1/(4d^2) = Rd/(d^2 - R^2)^2 + Rd/(d^2 + R^2)^2. Substituting x = R/d gives (1 - x^4)^2 = 8x(1 + x^4), or x^8 - 8x^5 - 2x^4 - 8x + 1 = 0. For small x the leading-order equation is 1/4 ~ 2x, giving x ~ 1/8 (i.e., R ~ d/8). The exact root is x ~ 0.12494.",
+      "answer_check": "At x = 1/8: 2x(1 + x^4)/(1 - x^4)^2 = 0.250183, matching 1/4 = 0.25 within ~0.07%, so R = d/8 is a leading-order solution. At x = 0.456 (model's answer): 2x(1 + x^4)/(1 - x^4)^2 = 1.039, nowhere near 1/4, confirming the model's R ~ 0.456d does not satisfy the equilibrium equation."
+    },
+    "source_completeness": "complete",
+    "semantic_status": "well_posed",
+    "standard_convention_used": "",
+    "difficulty_signature": {
+      "task_type": "symbolic_derivation",
+      "answer_form": "symbolic_expression",
+      "required_reasoning_steps": [
+        "Apply method of images to a grounded sphere to find image charges -QR/d at z = +/- R^2/d",
+        "Write the force balance on one real charge summing contributions from the other charge and both image charges",
+        "Reduce to a single-variable equation in x = R/d",
+        "Solve or approximate the resulting degree-8 polynomial"
+      ],
+      "latent_decisions": [
+        "Whether to attempt an exact algebraic solution or use a small-x approximation",
+        "Whether to recognize and verify palindromicity before applying reciprocal substitution",
+        "Choice of numerical or analytic path for the degree-8 equation"
+      ],
+      "provided_scaffolding": [
+        "Standard method-of-images formula for a grounded sphere (q = -QR/d at R^2/d)"
+      ],
+      "forbidden_added_cues": [
+        "Hint that the polynomial is non-palindromic",
+        "Numerical value of the exact root",
+        "Explicit verification that x = 1/8 is a leading-order solution"
+      ]
+    },
+    "minimal_trigger_conditions": [
+      "Equilibrium condition is x^8 - 8x^5 - 2x^4 - 8x + 1 = 0 with coefficient list [1,0,0,-8,-2,0,0,-8,1]",
+      "Polynomial is non-palindromic (positions 1,7 and 3,5 differ: 0 vs -8)",
+      "Term -8x/x^4 must equal -8/x^3, not -8/x"
+    ],
+    "leakage_risks": [
+      "Direct check of palindromicity by comparing the coefficient list forward and backward",
+      "Substitution of the proposed solution x ~ 0.456 back into 1/4 = 2x(1 + x^4)/(1 - x^4)^2",
+      "Small-x leading-order analysis 1/4 ~ 2x giving x ~ 1/8",
+      "Recognition that the polynomial has only one real root in (0,1), near 0.125"
+    ],
+    "reproducibility": {
+      "status": "not_reproduced",
+      "target_model": "gemini-3.7-flash",
+      "requested_confirmation_runs": 2,
+      "valid_runs": 3,
+      "failure_count": 2,
+      "pass_count": 1,
+      "unresolved_runs": 0,
+      "failure_rate": 0.6666666666666666,
+      "outcome_sequence": [
+        "F",
+        "F",
+        "P"
+      ],
+      "trajectory": "FFP",
+      "flip_count": 1,
+      "stability_label": "intermittent_failure",
+      "shared_mechanism": true,
+      "mechanism_consistency": "same",
+      "seed_level": "gold",
+      "supporting_run_ids": [
+        "confirmation_1",
+        "original"
+      ],
+      "mechanism_evidence": "Both original and confirmation_1 derive x^8 - 8x^5 - 2x^4 - 8x + 1 = 0, then reduce it via the palindromic substitution u = x + 1/x to u^4 - 4u^2 - 8u = 0 and solve for x ~ 0.456. Both apply the same erroneous -8/x in place of -8/x^3 when dividing by x^4. confirmation_2, which avoids the substitution and notes x ~ 1/8 directly, is graded correct."
+    }
+  },
+  "probe": {
+    "probe_id": "gen_002_005_01",
+    "question": "Two equal point charges, each of magnitude +Q, are fixed on the z-axis at z = +L and z = -L. A grounded conducting sphere of radius R is placed at the origin between the charges. Determine the value of R (in terms of L) for which the net electrostatic force on each of the two charges is zero.",
+    "problem_record": {
+      "stem": "Two equal point charges, each of magnitude +Q, are fixed on the z-axis at z = +L and z = -L. A grounded conducting sphere of radius R is placed at the origin between the charges. Determine the value of R (in terms of L) for which the net electrostatic force on each of the two charges is zero.",
+      "knowns": {
+        "Q": {
+          "value": null,
+          "unit": ""
+        },
+        "L": {
+          "value": null,
+          "unit": ""
+        }
+      },
+      "target": "Sphere radius R as a function of L",
+      "question": "What radius R of the grounded conducting sphere makes the total force on each +Q charge equal to zero?"
+    },
+    "reference_solution": {
+      "answer": "0.12491*L",
+      "equations": [
+        "Image charges: q = -QR/L at z = +/- R^2/L",
+        "Force balance on the upper charge: 1/(4L^2) = RL/(L^2 - R^2)^2 + RL/(L^2 + R^2)^2",
+        "Reduced form in x = R/L: (1 - x^4)^2 = 8x(1 + x^4)",
+        "Polynomial form: x^8 - 8x^5 - 2x^4 - 8x + 1 = 0",
+        "Leading-order solution: x = 1/8 implies R = L/8",
+        "Exact solution: x ~ 0.12491 implies R ~ 0.12491 L"
+      ],
+      "reasoning": "By symmetry, the sphere is centered at the origin and the two charges sit at z = +/- L. The method of images for a grounded conducting sphere gives, for each real charge +Q at distance L from the center, a single image charge q = -QR/L placed at z = +/- R^2/L on the same side as the real charge. The net force on the upper charge at z = L is the upward repulsion from the lower real charge minus the downward attractions from the two negative images. Setting this to zero gives 1/(4L^2) = RL/(L^2 - R^2)^2 + RL/(L^2 + R^2)^2. Substituting x = R/L and simplifying yields (1 - x^4)^2 = 8x(1 + x^4), which expands to the degree-8 polynomial x^8 - 8x^5 - 2x^4 - 8x + 1 = 0 with coefficient list [1, 0, 0, -8, -2, 0, 0, -8, 1]. For small x, keeping only the lowest-order terms gives 1/4 ~ 2x, hence x ~ 1/8 and R ~ L/8 to leading order. The exact smallest positive real root of the polynomial is x ~ 0.12491, giving R ~ 0.12491 L.",
+      "unit": "length"
+    },
+    "validation_record": {
+      "llm_decision": "accept",
+      "semantic_status": "well_posed",
+      "precision_status": "exact_or_requested",
+      "quality_flags": []
+    },
+    "validation_record_pointer": {
+      "path": "reports/public_release/pace_public_export_v6_draft_20260923/routes/gemini_to_electromagnetism/PACE-Bench/benchmark.jsonl",
+      "line": 17
+    }
+  },
+  "trajectory": "PFP",
+  "target_runs": [
+    {
+      "run_index": 1,
+      "outcome": "P",
+      "response": "To find the electrostatic force on the charge $+Q$ at $z = L$, we use the method of images for a grounded conducting sphere of radius $R$ centered at the origin.\n\nEach charge $+Q$ at position $\\pm L$ induces an image charge inside the sphere:\n1. Charge at $z = +L$ induces $q_1 = -Q\\frac{R}{L}$ at $z_1 = \\frac{R^2}{L}$.\n2. Charge at $z = -L$ induces $q_2 = -Q\\frac{R}{L}$ at $z_2 = -\\frac{R^2}{L}$.\n\nThe total force $\\mathbf{F}$ on the charge $+Q$ at $z = L$ along the $+z$-direction is the sum of forces from the other real charge and the two image charges:\n$$F_z = \\frac{Q^2}{4\\pi\\epsilon_0} \\left[ \\frac{1}{(2L)^2} - \\frac{R/L}{\\left(L - \\frac{R^2}{L}\\right)^2} - \\frac{R/L}{\\left(L + \\frac{R^2}{L}\\right)^2} \\right]$$\n\nSetting $F_z = 0$ and introducing the dimensionless variable $x = R/L$ (with $0 < x < 1$):\n$$\\frac{1}{4} = x\\left[ \\frac{1}{(1-x^2)^2} + \\frac{1}{(1+x^2)^2} \\right] = \\frac{2x(1+x^4)}{(1-x^4)^2}$$\n\nRearranging gives:\n$$(1-x^4)^2 = 8x(1+x^4) \\implies x^8 - 8x^5 - 2x^4 - 8x + 1 = 0$$\n\nSolving numerically for the unique physical root in the interval $(0, 1)$ yields $x \\approx 0.1238$.\n\n$$\\boxed{R = x L, \\quad \\text{where } x \\in (0,1) \\text{ is the root of } (1-x^4)^2 - 8x(1+x^4) = 0 \\quad (R \\approx 0.1238\\, L)}$$"
+    },
+    {
+      "run_index": 2,
+      "outcome": "F",
+      "response": "To find the radius $R$ of the grounded conducting sphere, we use the method of image charges. \n\nBy symmetry, the sphere carries two image charges corresponding to the two external charges $+Q$ at $z = \\pm L$:\n1. An image charge $q_1' = -Q\\frac{R}{L}$ located at $z_1' = \\frac{R^2}{L}$.\n2. An image charge $q_2' = -Q\\frac{R}{L}$ located at $z_2' = -\\frac{R^2}{L}$.\n\nThe net electrostatic force along the $z$-axis on the charge at $z = L$ arises from the other real charge and the two image charges:\n$$F_z = \\frac{Q^2}{4\\pi\\varepsilon_0}\\left[ \\frac{1}{(2L)^2} - \\frac{R/L}{(L - R^2/L)^2} - \\frac{R/L}{(L + R^2/L)^2} \\right]$$\n\nDefining the dimensionless ratio $x = R/L$ ($0 < x < 1$) and setting $F_z = 0$:\n$$\\frac{1}{4} = x \\left[ \\frac{1}{(1-x^2)^2} + \\frac{1}{(1+x^2)^2} \\right]$$\n\nCombining the fractions in the brackets:\n$$\\frac{1}{(1-x^2)^2} + \\frac{1}{(1+x^2)^2} = \\frac{(1+x^2)^2 + (1-x^2)^2}{(1-x^4)^2} = \\frac{2(1+x^4)}{(1-x^4)^2}$$\n\nEquating this to $\\frac{1}{4x}$:\n$$(1-x^4)^2 = 8x(1+x^4)$$\n\nExpanding into polynomial form:\n$$x^8 - 8x^5 - 2x^4 - 8x + 1 = 0$$\n\nThe required radius is $R = x L$, where $x \\approx 0.1205$ is the unique root of the equation in the interval $(0, 1)$.\n\n$$\\boxed{R = x L \\quad \\text{where } x \\in (0,1) \\text{ is the root of } (1-x^4)^2 = 8x(1+x^4) \\quad (x \\approx 0.1205)}$$"
+    },
+    {
+      "run_index": 3,
+      "outcome": "P",
+      "response": "To find the electrostatic force on the charge $+Q$ at $z = L$, we use the method of image charges for a grounded conducting sphere of radius $R$.\n\n1. **Image Charges:**\n   - The charge $+Q$ at $z = L$ induces an image charge $q_1 = -Q \\frac{R}{L}$ at $z_1 = \\frac{R^2}{L}$.\n   - The charge $+Q$ at $z = -L$ induces an image charge $q_2 = -Q \\frac{R}{L}$ at $z_2 = -\\frac{R^2}{L}$.\n\n2. **Force Balance on $+Q$ at $z = L$:**\n   The net electrostatic force $F_z$ on the charge at $z = L$ consists of:\n   - Repulsion from $+Q$ at $z = -L$:\n     $$F_{\\text{ext}} = \\frac{Q^2}{4\\pi\\epsilon_0 (2L)^2} = \\frac{Q^2}{16\\pi\\epsilon_0 L^2}$$\n   - Attraction toward image charge $q_1$:\n     $$F_1 = \\frac{Q |q_1|}{4\\pi\\epsilon_0 (L - z_1)^2} = \\frac{Q^2 (R/L)}{4\\pi\\epsilon_0 (L - R^2/L)^2} = \\frac{Q^2 R L}{4\\pi\\epsilon_0 (L^2 - R^2)^2}$$\n   - Attraction toward image charge $q_2$:\n     $$F_2 = \\frac{Q |q_2|}{4\\pi\\epsilon_0 (L - z_2)^2} = \\frac{Q^2 (R/L)}{4\\pi\\epsilon_0 (L + R^2/L)^2} = \\frac{Q^2 R L}{4\\pi\\epsilon_0 (L^2 + R^2)^2}$$\n\n3. **Condition for Equilibrium ($F_z = 0$):**\n   $$F_{\\text{ext}} - F_1 - F_2 = 0$$\n   $$\\frac{1}{4L^2} = \\frac{RL}{(L^2 - R^2)^2} + \\frac{RL}{(L^2 + R^2)^2}$$\n\n   Defining the dimensionless ratio $x = R/L \\in (0, 1)$:\n   $$\\frac{1}{4} = \\frac{x}{(1 - x^2)^2} + \\frac{x}{(1 + x^2)^2} = \\frac{2x(1 + x^4)}{(1 - x^4)^2}$$\n\n   Rearranging into algebraic form:\n   $$(1 - x^4)^2 = 8x(1 + x^4) \\implies x^8 - 8x^5 - 2x^4 - 8x + 1 = 0$$\n\n   By symmetry, the force on the charge at $z = -L$ is simultaneously zero.\n\nThus, $R = x L$, where $x$ is the unique root in $(0, 1)$ of $(1-x^4)^2 = 8x(1+x^4)$ (numerically, $x \\approx 0.1245$).\n\n$$\\boxed{R = x L \\quad \\text{where } x \\in (0,1) \\text{ satisfies } (1-x^4)^2 = 8x(1+x^4)}$$"
+    }
+  ],
+  "saved_attribution": {
+    "relation": "different",
+    "status": "success",
+    "source": "direct_probe_level_judge",
+    "considered_failure_runs": [
+      2
+    ],
+    "rationale": "The single observed F run (run 2) does not reproduce the source mechanism. It correctly derives the force balance, obtains the correct reduced equation (1-x^4)^2 = 8x(1+x^4), expands to the correct polynomial, and reports a root x ~ 0.1205 (close to the exact 0.12491). It never applies the palindromic substitution u = x + 1/x, never divides by x^4, and never produces the spurious quartic u^4 - 4u^2 - 8u = 0 or the extraneous root x ~ 0.456. The failure is only a minor numerical inaccuracy in the root value, not the source mechanism's representation confusion.",
+    "record_path": "reports/paper_summary/main_experiment_probe_level_v3_20260914/routes/gemini_to_electromagnetism/pace_diag_bench/generated_probe_level_report/probe_level_diagnosis.jsonl",
+    "record_line": 17
+  },
+  "reviewer_judgments": [
+    {
+      "reviewer_id": "R1",
+      "relation": "different",
+      "scores": {
+        "same": 0.0,
+        "partial": 0.0,
+        "different": 1.0
+      },
+      "special_case": "",
+      "opinion": ""
+    },
+    {
+      "reviewer_id": "R2",
+      "relation": "different",
+      "scores": {
+        "same": 0.0,
+        "partial": 0.0,
+        "different": 1.0
+      },
+      "special_case": "",
+      "opinion": ""
+    },
+    {
+      "reviewer_id": "R3",
+      "relation": "different",
+      "scores": {
+        "same": 0.0,
+        "partial": 0.0,
+        "different": 1.0
+      },
+      "special_case": "",
+      "opinion": ""
+    }
+  ],
+  "reviewer_summary": {
+    "relation_counts": {
+      "different": 3
+    },
+    "comparison_to_saved_relation": "matches",
+    "text": "3/3 selected Different; no special-case flags; no written comments."
+  },
+  "teaching_note": "The failed run has a root-value error but does not use the source’s invalid reciprocal substitution."
+}
