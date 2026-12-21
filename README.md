@@ -28,7 +28,7 @@ Independent expert assessments, attribution sensitivity analyses, and external v
 
 ## Framework
 
-![PACE diagnostic framework](./assets/fig_1.pdf)
+![PACE diagnostic framework](./assets/framework.png)
 
 1. **Source Diagnosis:** Audit observed failures and summarize their underlying reasoning mechanisms in reviewed Difficulty Cards.
 2. **Probe Construction:** Generate scientifically validated problem variations targeting the identified mechanisms.
