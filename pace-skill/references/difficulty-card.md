@@ -1,6 +1,6 @@
 # Source audit and Difficulty Cards
 
-Use this reference while deciding whether a source response supports a reusable failure and while writing its Card. Optional implementation references in the full repository: `PACE_release/prompts/source_analyzer.md` (source decisions and schema) and `PACE_release/prompts/card_reviewer.md` (review checks). These prompt files are not included in this portable package.
+Use this reference while deciding whether a source response supports a reusable failure and while writing its Card. The accompanying software package provides `prompts/source_analyzer.md` (source decisions and schema) and `prompts/card_reviewer.md` (review checks). These templates are outside the standalone SKILL folder.
 
 ## Decide whether a source failure is attributable
 
@@ -20,14 +20,14 @@ An isolated arithmetic slip can be a failure under a strict answer contract with
 
 ## Card fields
 
-The PACE source-analyzer schema is version 5. Its core causal story should be easy to read even when the full schema is stored:
+The PACE source-analyzer schema is version 5. Its core reasoning mechanism should be easy to read even when the full schema is stored:
 
 | Field | Write down |
 |---|---|
 | `bottleneck_step` | The first step that changes the scientific result. |
 | `model_action` | The operation visible in the cited source response. |
 | `correct_action` | The checked operation required by this source problem. |
-| `error_mechanism` / `trigger` | Why the wrong move was plausible and what situation activates it. |
+| `error_mechanism` / `trigger` | The observable reasoning error and the conditions that trigger it. |
 | `core_equations` / `misused_equations` | The small set needed to verify the error; list a misused equation only if the response actually used it. |
 | `minimal_trigger_conditions` | Conditions that must remain for a future probe to test the same mechanism. |
 | `leakage_risks` | Hints or added givens that would make the critical choice for the solver. |
@@ -48,4 +48,4 @@ The specific version names the wrong action, the required action, and the conseq
 
 The source analyzer's `failure_consistency.mechanism_consistency` groups errors across source runs (`same`, `heterogeneous`, `insufficient`). It is not the later probe-level `Same`, `Partial`, `Different`, or `Unclear` relation. Keep source supporting run IDs and target failed run IDs in their own records.
 
-The full schema is in the optional repository prompt `PACE_release/prompts/source_analyzer.md`. When using the original PACE implementation, preserve its exact JSON fields and allowed values.
+The full schema is in the accompanying prompt `prompts/source_analyzer.md`. When using the original PACE implementation, preserve its exact JSON fields and allowed values.

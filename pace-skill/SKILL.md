@@ -9,6 +9,8 @@ Use this skill when someone has a scientific problem and model answer and wants 
 
 Use this guide to diagnose supplied scientific problems and model responses. Report a model, validator, target, or reviewer run only when it is supported by a saved record or was performed for the current task.
 
+Reasoning mechanisms are characterized through observable reasoning steps, assumptions, and errors in model responses.
+
 ## What to collect
 
 For the source, collect the exact problem statement, reference solution or grading rule, model response, run ID, and any assumptions or conventions needed to solve it. For a probe, also collect the exact probe statement, its independently checked reference, saved validation record, and every target run with its P/F/U outcome and response. Across repeated runs, keep the target model/version, prompt, generation settings, and grading contract fixed; record the setup with the runs. If the setup changes, treat it as a separate trajectory. Keep IDs and relative source paths with the evidence.
@@ -25,9 +27,9 @@ Check the reference with the shortest independent derivation that settles the an
 
 If the source does not support an attributable, transferable error, do not make a failure Card. Record the appropriate source decision and why; see [source audit and Cards](references/difficulty-card.md).
 
-### 2. Write one causal Difficulty Card
+### 2. Construct a mechanism-specific Difficulty Card
 
-Describe the error at the first outcome-changing step. State what the model did, what the checked solution requires, and why the wrong move was plausible in this problem. Record the exact trigger conditions, applicability limits, governing equations, and source run IDs. Include only equations needed to identify or verify the mechanism.
+Describe the error at the first outcome-changing step. State what the model did, what the checked solution requires, and what observable error and conditions characterize the wrong move. Record the exact trigger conditions, applicability limits, governing equations, and source run IDs. Include only equations needed to identify or verify the mechanism.
 
 Avoid labels such as “calculation error” or “weak reasoning.” For example:
 
@@ -38,7 +40,7 @@ Use `single_observed` when one source response visibly supports the mechanism; u
 
 ### 3. Design a probe that tests the Card
 
-Keep the causal trigger and every condition needed to interpret it. Change only the setting, values, representation, or reasoning structure needed to test transfer. Preserve the source task and answer form unless that change is itself the diagnostic target. Do not put the method, a key intermediate result, or a missing condition into the question as a hint.
+Keep the mechanism-specific trigger and every condition needed to interpret it. Use anchor, strategy-modified, or composite transformations as appropriate, changing the setting, values, representation, or reasoning structure needed to test transfer. Preserve the source task and answer form unless that change is itself the diagnostic target. Do not put the method, a key intermediate result, or a missing condition into the question as a hint.
 
 Write a standalone question with one grading target, a complete reference solution, units and tolerances, and an answer contract that can be applied consistently. More steps or harder arithmetic do not make a probe more diagnostic. A probe is useful only if it preserves the target mechanism and remains scientifically solvable. See [probe construction and validation](references/probe-validation.md).
 
@@ -61,12 +63,12 @@ The trajectory describes behavior. It does not identify a mechanism. A repeated 
 Inspect **all** observed `F` responses together and assign one relation to the probe:
 
 - **Same:** every observed `F` reproduces the source mechanism.
-- **Partial:** at least one `F` partly overlaps, or the failed runs show a mixture of aligned and independent mechanisms.
+- **Partial:** at least one observed `F` is only partly aligned with the source mechanism, or the failed runs disagree on its recurrence.
 - **Different:** every observed `F` is independent of the source mechanism.
 - **Unclear:** at least one `F` cannot be classified from the supplied evidence, or an expected failed response is missing.
 - **Not applicable:** there is no observed `F`; report behavior only.
 
-List exactly the run IDs of all observed `F` responses in `considered_failure_runs`. Do not vote across runs or convert `P`/`U` to mechanism labels. See [probe-level attribution](references/attribution-contract.md).
+List exactly the run indices (`run_index`) of all observed `F` responses in `considered_failure_runs`. Do not vote across runs or convert `P`/`U` to mechanism labels. See [probe-level attribution](references/attribution-contract.md).
 
 ### 6. Write a short diagnostic report
 

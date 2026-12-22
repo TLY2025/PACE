@@ -29,4 +29,4 @@ The package follows the folder-based `SKILL.md` format and avoids platform-speci
 
 The six complete cases are curated teaching examples from the frozen 76-case audit, chosen for clarity and contrast rather than statistical representativeness. Each case shows the saved automated relation and three anonymized reviewer rows separately, including recorded flags and comments.
 
-For provenance and the exact files used, see [`references/release-evidence.md`](references/release-evidence.md).
+For case provenance and the scope of the released evidence, see [`references/release-evidence.md`](references/release-evidence.md).

@@ -1,11 +1,11 @@
 # Probe construction and validation
 
-Use this reference when designing or checking a new Probe. The purpose is to answer two separate questions: **is the candidate scientifically and mechanically gradeable?** and **does it still test the Card's causal mechanism?** A target failure answers neither question by itself.
+Use this reference when designing or checking a new Probe. The purpose is to answer two separate questions: **is the candidate scientifically valid and reliably gradeable?** and **does it still test the Card's reasoning mechanism?** A target failure answers neither question by itself.
 
 ## Construct the candidate
 
 1. Copy the Card's trigger conditions, source task, required reasoning operations, latent choices, and answer form into a short design note.
-2. Choose one meaningful transformation. Preserve the causal trigger; do not add unrelated complexity just to make the item longer or harder.
+2. Choose an appropriate transformation or combination of transformations. Preserve the mechanism-specific trigger; do not add unrelated complexity just to make the item longer or harder.
 3. Write a self-contained stem with all facts needed for a unique answer. Do not supply the method, an intermediate answer, or a Card-specific hint.
 4. Solve it independently. State the reference derivation, units, tolerances, and accepted equivalent forms.
 5. Create verification code only when it can compute the answer from the listed givens. Never hard-code the expected answer in place of a check.
@@ -16,7 +16,7 @@ Build the checker from the probe's stated givens and calculate the requested res
 
 ## Check the candidate in layers
 
-The saved PACE admission workflow has these checks:
+The saved PACE admission workflow has these checks, which elaborate the structural checks, numerical checks, and scientific review described in the paper:
 
 1. **Format and schema:** required fields, types, givens, and answer metadata agree.
 2. **Deterministic semantic lint:** catches narrow contradictions. `blocked` is a hard stop; `review_required` is a warning for focused review, not an automatic rejection.
@@ -36,7 +36,7 @@ Only a candidate accepted by the Primary scientific review (stage 1) enters stag
 | `review_required` | accept | flagged gate concern; retain | `flagged_gate_concern` |
 | `review_required` | reject | rejected; not admitted to Bench | `llm_rejected` |
 
-A Primary `reject` is terminal and does not enter stage 2. If a bounded repair is made, review the repaired candidate again; only a new Primary `accept` proceeds to stage 2. Missing, failed, or incomplete review evidence stays `pending` and is not admission. An explicit review `reject` follows the table. `review_required` is a concern, not a hard rejection; only `blocked` is a hard deterministic stop. See `reports/rebuttal_analysis/generation_admission_20261108/PACE_ValidationRules_and_Examples.md` in the full repository for the frozen rules and records.
+A Primary `reject` is terminal and does not enter stage 2. If a bounded repair is made, review the repaired candidate again; only a new Primary `accept` proceeds to stage 2. Missing, failed, or incomplete review evidence stays `pending` and is not admission. An explicit review `reject` follows the table. `review_required` is a concern, not a hard rejection; only `blocked` is a hard deterministic stop.
 
 ## Status language
 
@@ -51,7 +51,7 @@ quality flags: []
 full gate ledger: not included in this case packet
 ```
 
-The six bundled examples have matching saved PACE-Bench rows whose `validation` fields are shown in the JSON. Their wording and reference answer match the frozen case sheet. These are saved validation records, not fresh validation performed by this Skill.
+The six bundled examples have matching original benchmark-export records whose `validation` fields are shown in the JSON. Their wording and reference answer match the frozen case sheet. These are saved validation records, not fresh validation performed by this Skill.
 
 ## Existing PACE prompts and tool boundaries
 
@@ -59,6 +59,4 @@ The six bundled examples have matching saved PACE-Bench rows whose `validation` 
 - `../../prompts/scientific_validator.md` defines the ordinary scientific review.
 - `../../prompts/physics_consistency_auditor.md` defines a complementary strict physics review.
 - `../../prompts/probe_repairer.md` defines bounded repair.
-- `src/format_validator.py`, `src/candidate_semantics_lint.py`, `src/numeric_validator.py`, `src/scientific_consistency_gate.py`, and `src/physics_consistency_gate.py` implement deterministic checks.
-
-These project paths are references for users of the original repository. This Skill does not require those scripts or prompts to explain the validation purpose; a portable user should record the equivalent status fields produced by their own workflow.
+The deterministic implementation is outside the released software package. A portable user should record equivalent status fields produced by their own workflow. The prompt paths above refer to the accompanying software package, outside the standalone SKILL folder.

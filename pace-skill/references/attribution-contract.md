@@ -15,12 +15,14 @@ These statements are not interchangeable. `FFF` shows repeated failure behavior;
 
 ## Outcomes and relation
 
+Mechanism attribution is based on observable reasoning evidence in the source and target responses.
+
 `P` is a response that passes the stated grading contract. `F` is an observed incorrect answer. `U` is an unresolved, unscored, missing, or unusable run. Keep run order and preserve the raw answer and grading evidence.
 
 | Relation | Rule for all observed `F` runs |
 |---|---|
-| `Same` | Every `F` reproduces the source mechanism. |
-| `Partial` | At least one `F` partly overlaps, or failed runs disagree (for example, some reproduce the source mechanism and some do not). |
+| `Same` | Every observed `F` reproduces the source mechanism. |
+| `Partial` | At least one observed `F` is only partly aligned with the source mechanism, or the failed runs disagree on its recurrence. |
 | `Different` | Every `F` is independent of the source mechanism. |
 | `Unclear` | An `F` cannot be classified defensibly or an expected `F` trace is missing. |
 | `not_applicable` | There is no observed `F`; report behavior without an attribution relation. |

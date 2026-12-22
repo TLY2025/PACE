@@ -1,4 +1,4 @@
-# Beyond Accuracy: Re-evaluating Failures in LLM Physics Reasoning
+# Do LLMs Fail for the Same Reason? Diagnosing Reasoning Weaknesses Through Physics
 
 Paper (forthcoming) · [PACE-Bench](./pace-bench/) · [Diagnostic SKILL](./pace-skill/)
 
@@ -16,15 +16,15 @@ Accuracy tells us whether a model succeeds or fails, but repeated failures may a
 
 ## Key Findings
 
-Our evaluation across frontier reasoning models and physics domains reveals several insights beyond aggregate accuracy:
+Our evaluation across frontier reasoning models and physics domains reveals five key findings:
 
-- **Benchmark-scored failures are not always genuine reasoning failures.** Source auditing reveals reference, scoring, and problem-specification issues.
-- **Repeated failure does not necessarily reveal a recurring reasoning weakness.** Similar behavioral outcomes can arise from different reasoning breakdowns.
-- **Error category agreement does not guarantee mechanism recurrence.** Mechanism-level diagnosis provides a more fine-grained understanding of reasoning weaknesses.
-- **Scientific reasoning bottlenecks extend well beyond calculation.** Models exhibit shared difficulties in formula applicability, conceptual understanding, and hidden assumptions, alongside model-specific failure patterns.
-- **Problem variation matters.** Different probe constructions exhibit different degrees of preservation of the original reasoning mechanism.
+- **Source auditing identifies genuine reasoning failures.** Of 471 initially failed problems, only 99 are confirmed as eligible model reasoning failures after auditing.
+- **Mechanism recurrence reveals distinct reasoning weaknesses.** Across 649 failed probe–model observations in the cross-model atomic physics experiment, 56.4% exhibit full recurrence of the original reasoning error.
+- **Models with similar failure rates exhibit different recurrence patterns.** On GPT-derived probes, GPT and Kimi exhibit nearly identical failure occurrence rates (63.8% and 63.9%), but substantially different strict recurrence rates (67.6% and 48.7%).
+- **Knowledge application is a shared scientific reasoning bottleneck.** Formula applicability, conceptual understanding, and hidden assumptions account for 66.6%–71.2% of diagnosed failures across models.
+- **Reasoning weaknesses persist across meaningful problem variations.** Strategy-modified probes retain a strict recurrence rate of 72.3%, compared with 74.2% for anchor probes in matched settings.
 
-Independent expert assessments, attribution sensitivity analyses, and external validation support these findings.
+Human audits, independent expert judgments, attribution sensitivity analyses, and external benchmark validation support these findings.
 
 ## Framework
 
@@ -56,7 +56,7 @@ PACE-Bench contains generated and scientifically validated probes derived from d
 | Gemini — External PHYSICS      |      65 |
 | **Total**                      | **545** |
 
-Each collection contains a `benchmark.jsonl` file with four fields: `id` (record identifier), `question` (probe statement), `answer` (reference answer), and `process` (reference solution process). IDs may repeat across collections; use the collection name and ID together to locate a record.
+Each collection contains a `benchmark.jsonl` file with four fields: `id` (record identifier), `question` (probe statement), `answer` (reference answer), and `process` (reference solution process). IDs may repeat across collections; use the collection name and ID together to locate a record. See the [PACE-Bench README](./pace-bench/README.md) for input formatting and answer evaluation.
 
 ## PACE Diagnostic SKILL
 
