@@ -1,6 +1,6 @@
 # Do LLMs Fail for the Same Reason? Diagnosing Reasoning Weaknesses Through Physics
 
-Paper (forthcoming) · [PACE-Bench](./pace-bench/) · [Diagnostic SKILL](./pace-skill/)
+[Paper](https://arxiv.org/abs/2612.36769) · [PACE-Bench](./pace-bench/) · [Diagnostic SKILL](./pace-skill/)
 
 ## Overview
 
@@ -88,4 +88,16 @@ PACE draws on [UGPhysics](https://huggingface.co/datasets/UGPhysics/ugphysics) (
 
 ## Citation
 
-If you find PACE useful in your research, please cite our paper. BibTeX will be available upon release of the arXiv preprint.
+If you find PACE useful in your research, please cite our paper.
+
+```bibtex
+@misc{tang2026llmsfailreasondiagnosing,
+      title={Do LLMs Fail for the Same Reason? Diagnosing Reasoning Weaknesses Through Physics},
+      author={Leyi Tang and Peipei Yang and Peijie Wang and Yonghao Sheng and Ziqi Wang and Junge Zhang},
+      year={2026},
+      eprint={2612.36769},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2612.36769},
+}
+```
